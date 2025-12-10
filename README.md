@@ -1,6 +1,6 @@
 # HippoRAG
 
-Implementation of HippoRAG architecture for retrieval-augmented generation using knowledge graphs and Personalized PageRank based on the https://arxiv.org/abs/2405.14831.
+Implementation of HippoRAG architecture for retrieval-augmented generation using knowledge graphs and Personalized PageRank based on the [paper](https://arxiv.org/abs/2405.14831).
 
 ## Features
 
