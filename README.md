@@ -1,35 +1,15 @@
 # HippoRAG
 
-Implementation of HippoRAG architecture for retrieval-augmented generation using knowledge graphs and Personalized PageRank based on the [paper](https://arxiv.org/abs/2405.14831).
+An independent implementation of [HippoRAG by Jiménez Gutiérrez et al.](https://arxiv.org/abs/2405.14831). It extracts entities and relationships with an LLM, builds a knowledge graph, and retrieves context with embeddings and Personalized PageRank.
 
-## Features
+## Run the example
 
-- LLM-based Open Information Extraction (OpenIE) for knowledge graph construction
-- Personalized PageRank for graph-based retrieval
-- Hybrid retrieval combining graph traversal and semantic embeddings
-- Comprehensive logging and error handling
-- Production-ready with optimizations
-
-## Installation
+Use Python 3.10 or later and uv. Create a local `.env` file with `OPENAI_API_KEY=<your key>` or export the variable in your shell. The example uses the OpenAI API for indexing and answering questions over a small sample corpus.
 
 ```bash
 uv sync
+uv run python -m examples.example_usage
+uv run pytest --collect-only
 ```
 
-## Configuration
-
-Copy `.env.example` to `.env` and set your OpenAI API key:
-
-```bash
-cp .env.example .env
-```
-
-## Usage
-
-See `examples/example_usage.py` for detailed usage examples.
-
-## Testing
-
-```bash
-uv run pytest
-```
+The [tests](tests) cover graph building, PageRank, retrieval, and the RAG pipeline. The [example](examples/example_usage.py) demonstrates the flow on sample documents. The paper reports benchmark results for the authors' implementation.
